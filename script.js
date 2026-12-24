@@ -25,9 +25,12 @@ function showScene(sceneNumber) {
 // Update sound button
 function updateSoundButton() {
 
-  const isMuted = soundtrack.muted;
+   const isMuted = soundtrack.muted;
 
   soundBtn.classList.toggle("is-muted", isMuted);
+
+  document.querySelector(".game")
+    .classList.toggle("is-muted", isMuted);
 
   soundBtn.setAttribute(
     "aria-pressed",
@@ -38,7 +41,6 @@ function updateSoundButton() {
     "aria-label",
     isMuted ? "Unmute sound" : "Mute sound"
   );
-
 }
 
 // START
