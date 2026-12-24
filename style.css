@@ -246,6 +246,87 @@ button:focus-visible {
 }
 
 /* =========================
+   RETRO DIALOG BOXES
+========================= */
+
+.dialog-box {
+  background: rgba(0, 0, 0, 0.75);
+  border: 2px solid #fff;
+  padding: 1em;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.6);
+  color: #fff;
+}
+
+.birthday-content {
+  display: flex;
+  justify-content: center;
+}
+
+.birthday-content .dialog-box {
+  max-width: 100%;
+  font-size: clamp(10px, 2.4cqw, 26px);
+}
+
+.birthday-message.dialog-box {
+  width: 100%;
+  padding: 0.8em;
+}
+
+/* Sound on hint */
+
+.sound-hint {
+  background: rgba(0, 0, 0, 0.75);
+  padding: 4px 12px;
+  border: 1px solid #fff;
+}
+
+/* =========================
+   TYPEWRITER EFFECT
+========================= */
+
+.typewriter .word {
+  visibility: hidden;
+}
+
+.typewriter .word.visible {
+  visibility: visible;
+}
+
+/* =========================
+   BLINKING ELLIPSIS
+========================= */
+
+.dialog-dots {
+  visibility: hidden;
+}
+
+.dialog-dots.ready {
+  visibility: visible;
+}
+
+.blink {
+  animation: blink-dot 1s steps(1, end) infinite;
+}
+
+@keyframes blink-dot {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .blink {
+    animation: none;
+  }
+}
+
+/* =========================
    RESPONSIVE
 ========================= */
 
