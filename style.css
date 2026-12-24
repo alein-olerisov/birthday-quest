@@ -166,21 +166,21 @@ button:focus-visible {
 ========================= */
 
 .vova {
-  width: 18%;
-  left: 28%;
+  width: 11%;
+  left: 24%;
   bottom: 10%;
 }
 
 .aske {
-  width: 12%;
-  right: 20%;
-  bottom: 9%;
+  width: 8%;
+  right: 28%;
+  bottom: 10%;
 }
 
 .medovik {
-  width: 14%;
+  width: 10.5%;
   left: 50%;
-  top: 65%;
+  top: 73%;
   transform: translateX(-50%);
 }
 
