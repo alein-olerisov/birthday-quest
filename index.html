@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>Birthday Quest</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Soundtrack -->
+  <audio id="soundtrack" loop preload="metadata">
+    <source src="img/soundtrack.m4a" type="audio/mp4">
+  </audio>
+
+  <main class="game">
+
+    <!-- SCENE 01: LENIN AVENUE -->
+    <section id="scene-1" class="scene scene-intro active">
+
+      <img class="background"
+           src="img/av%20lenin.png"
+           alt="Snowy Lenin Avenue">
+
+      <img class="sprite cake-box"
+           src="img/cake-box.png"
+           alt="A birthday cake in a box">
+
+      <div class="intro-content">
+        <h1>Eat the cake?</h1>
+
+        <button id="start-btn" class="game-btn">
+          START
+        </button>
+
+        <p class="sound-hint">Sound on :)</p>
+      </div>
+
+    </section>
+
+    <!-- SCENE 02: KITCHEN -->
+    <section id="scene-2" class="scene scene-kitchen">
+
+      <img class="background"
+           src="img/fondo%20cocina.png"
+           alt="A cozy kitchen">
+
+      <img class="sprite vova"
+           src="img/1.png"
+           alt="Vova">
+
+      <img class="sprite aske"
+           src="img/2.png"
+           alt="Aske">
+
+      <img class="sprite medovik"
+           src="img/3.png"
+           alt="Birthday cake">
+
+      <div class="birthday-content">
+        <h1>Happy 33rd Birthday!</h1>
+      </div>
+
+      <button id="continue-btn" class="game-btn next-btn">
+        CONTINUE
+      </button>
+
+    </section>
+
+    <!-- SCENE 03: BARENTS SEA -->
+    <section id="scene-3" class="scene scene-outro">
+
+      <img class="background"
+           src="img/barents%20sea.png"
+           alt="The Barents Sea">
+
+      <div class="outro-content">
+
+        <div class="birthday-message">
+          <!-- Aquí irá tu dedicatoria definitiva -->
+          <p>Happy birthday!</p>
+          <p>Your birthday message goes here.</p>
+        </div>
+
+        <button id="exit-btn" class="game-btn">
+          EXIT
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- GLOBAL SOUND CONTROL -->
+    <button id="sound-btn"
+            class="sound-btn"
+            aria-label="Mute sound"
+            aria-pressed="false"
+            hidden>
+      SOUND ON
+    </button>
+
+  </main>
+
+</body>
+</html>
