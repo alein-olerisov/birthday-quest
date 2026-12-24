@@ -355,6 +355,81 @@ animation: none;
 }
 
 /* =========================
+   CAKE BOX IDLE ANIMATION
+========================= */
+
+.cake-box {
+  animation: cake-idle 2.8s steps(4, end) infinite;
+}
+
+@keyframes cake-idle {
+  0%, 100% {
+    transform: translate(-50%, 0);
+  }
+
+  50% {
+    transform: translate(-50%, -5px);
+  }
+}
+
+/* =========================
+   SNOW ANIMATION
+========================= */
+
+.snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.snowflake {
+  position: absolute;
+  top: -2%;
+
+  background: #ffffff;
+  opacity: var(--opacity);
+
+  width: var(--size);
+  height: var(--size);
+
+  animation: snowfall var(--duration) linear infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes snowfall {
+  from {
+    top: -2%;
+    transform: translateX(0);
+  }
+
+  to {
+    top: 102%;
+    transform: translateX(var(--drift));
+  }
+}
+
+/* Pause when the scene is inactive */
+
+.scene:not(.active) .snowflake,
+.scene:not(.active) .cake-box {
+  animation-play-state: paused;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .cake-box {
+    animation: none;
+  }
+
+  .snow {
+    display: none;
+  }
+}
+
+/* =========================
 RESPONSIVE
 ========================= */
 
