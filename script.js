@@ -99,7 +99,7 @@ function animateText(scene) {
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  const speed = reducedMotion ? 0 : 75;
+  const speed = reducedMotion ? 0 : 180;
 
   let delay = 0;
 
@@ -144,7 +144,7 @@ function animateText(scene) {
 
     });
 
-    delay += reducedMotion ? 0 : 150;
+    delay += reducedMotion ? 0 : 400;
 
   });
 
