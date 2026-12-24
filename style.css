@@ -502,75 +502,204 @@ animation: none;
 }
 
 /* =========================
-   FLOATING MUSIC NOTES
+FLOATING MUSIC NOTES
 ========================= */
 
 .music-notes {
-  position: absolute;
-  left: 82%;
-  top: 49%;
-  width: 8%;
-  height: 5%;
-  z-index: 2;
-  pointer-events: none;
+position: absolute;
+left: 82%;
+top: 49%;
+width: 8%;
+height: 5%;
+z-index: 2;
+pointer-events: none;
 }
 
 .music-note {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
+position: absolute;
+bottom: 0;
+left: 50%;
 
-  color: #ffffff;
-  font-family: var(--font-text);
-  font-size: clamp(12px, 2.5cqw, 28px);
-  text-shadow: 2px 2px 0 #101010;
+color: #ffffff;
+font-family: var(--font-text);
+font-size: clamp(12px, 2.5cqw, 28px);
+text-shadow: 2px 2px 0 #101010;
 
-  opacity: 0;
-  animation: music-float 3s linear infinite;
+opacity: 0;
+animation: music-float 3s linear infinite;
 }
 
 .music-note:nth-child(1) {
-  animation-delay: 0s;
-  left: 20%;
+animation-delay: 0s;
+left: 20%;
 }
 
 .music-note:nth-child(2) {
-  animation-delay: -1s;
-  left: 50%;
+animation-delay: -1s;
+left: 50%;
 }
 
 .music-note:nth-child(3) {
-  animation-delay: -2s;
-  left: 80%;
+animation-delay: -2s;
+left: 80%;
 }
 
 @keyframes music-float {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0);
-  }
+0% {
+opacity: 0;
+transform: translate(0, 0);
+}
 
-  20% {
-    opacity: 1;
-  }
+20% {
+opacity: 1;
+}
 
-  70% {
-    opacity: 1;
-  }
+70% {
+opacity: 1;
+}
 
-  100% {
-    opacity: 0;
-    transform: translate(-3cqw, -10cqw);
-  }
+100% {
+opacity: 0;
+transform: translate(-3cqw, -10cqw);
+}
 }
 
 /* Hide notes when sound is muted */
 
 .game.is-muted .music-notes {
-  visibility: hidden;
+visibility: hidden;
 }
 
 .game.is-muted .music-note,
 .scene:not(.active) .music-note {
-  animation-play-state: paused;
+animation-play-state: paused;
+}
+
+/* =========================
+BIRTHDAY CANDLES
+========================= */
+
+.candles {
+position: absolute;
+left: 48.5%;
+top: 70%;
+width: 7%;
+height: 3%;
+
+transform: translate(-50%, -100%);
+
+display: flex;
+align-items: flex-end;
+justify-content: space-between;
+
+z-index: 3;
+pointer-events: none;
+}
+
+.candle {
+position: relative;
+width: 0.45cqw;
+height: 2.2cqw;
+
+background: repeating-linear-gradient(
+to bottom,
+#fff1d4 0 3px,
+#b94b42 3px 6px
+);
+
+box-shadow: 1px 1px 0 #69443a;
+}
+
+.candle:nth-child(2) {
+height: 2.8cqw;
+}
+
+/* Candle flame */
+
+.flame {
+position: absolute;
+bottom: 100%;
+left: 50%;
+
+width: 0.85cqw;
+height: 1.3cqw;
+
+background: #ffb638;
+
+clip-path: polygon(
+40% 0,
+70% 0,
+70% 25%,
+100% 50%,
+100% 80%,
+75% 100%,
+25% 100%,
+0 80%,
+0 50%,
+40% 25%
+);
+
+transform-origin: bottom center;
+
+animation: flame-flicker 0.65s
+steps(3, end) infinite;
+}
+
+/* Bright center of the flame */
+
+.flame::after {
+content: "";
+position: absolute;
+bottom: 0;
+left: 30%;
+width: 40%;
+height: 55%;
+background: #fff5b5;
+}
+
+/* Different flame rhythms */
+
+.candle:nth-child(2) .flame {
+animation-duration: 0.8s;
+animation-delay: -0.3s;
+}
+
+.candle:nth-child(3) .flame {
+animation-duration: 0.55s;
+animation-delay: -0.5s;
+}
+
+@keyframes flame-flicker {
+0%, 100% {
+transform: translateX(-50%) scale(1);
+}
+
+35% {
+transform: translateX(-50%) scale(0.8, 1.2);
+background: #ff982e;
+}
+
+70% {
+transform: translateX(-50%) scale(1.1, 0.8);
+background: #ffd15c;
+}
+}
+
+/* Pause inactive animations */
+
+.scene:not(.active) .flame {
+animation-play-state: paused;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+.music-notes {
+display: none;
+}
+
+.flame {
+animation: none;
+transform: translateX(-50%);
+}
 }
