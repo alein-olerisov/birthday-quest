@@ -703,3 +703,34 @@ animation: none;
 transform: translateX(-50%);
 }
 }
+
+/* =========================
+SCENE TRANSITIONS
+========================= */
+
+#scene-fade {
+position: absolute;
+inset: 0;
+
+background: #000000;
+opacity: 0;
+
+z-index: 100;
+pointer-events: none;
+
+transition: opacity 220ms linear;
+}
+
+#scene-fade.is-dark {
+opacity: 1;
+}
+
+.game.is-transitioning {
+pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+#scene-fade {
+transition: none;
+}
+}
