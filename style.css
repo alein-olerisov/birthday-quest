@@ -355,78 +355,78 @@ animation: none;
 }
 
 /* =========================
-   CAKE BOX IDLE ANIMATION
+CAKE BOX IDLE ANIMATION
 ========================= */
 
 .cake-box {
-  animation: cake-idle 2.8s steps(4, end) infinite;
+animation: cake-idle 2.8s steps(4, end) infinite;
 }
 
 @keyframes cake-idle {
-  0%, 100% {
-    transform: translate(-50%, 0);
-  }
+0%, 100% {
+transform: translate(-50%, 0);
+}
 
-  50% {
-    transform: translate(-50%, -5px);
-  }
+50% {
+transform: translate(-50%, -5px);
+}
 }
 
 /* =========================
-   SNOW ANIMATION
+SNOW ANIMATION
 ========================= */
 
 .snow {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 2;
+position: absolute;
+inset: 0;
+overflow: hidden;
+pointer-events: none;
+z-index: 2;
 }
 
 .snowflake {
-  position: absolute;
-  top: -2%;
+position: absolute;
+top: -2%;
 
-  background: #ffffff;
-  opacity: var(--opacity);
+background: #ffffff;
+opacity: var(--opacity);
 
-  width: var(--size);
-  height: var(--size);
+width: var(--size);
+height: var(--size);
 
-  animation: snowfall var(--duration) linear infinite;
-  animation-delay: var(--delay);
+animation: snowfall var(--duration) linear infinite;
+animation-delay: var(--delay);
 }
 
 @keyframes snowfall {
-  from {
-    top: -2%;
-    transform: translateX(0);
-  }
+from {
+top: -2%;
+transform: translateX(0);
+}
 
-  to {
-    top: 102%;
-    transform: translateX(var(--drift));
-  }
+to {
+top: 102%;
+transform: translateX(var(--drift));
+}
 }
 
 /* Pause when the scene is inactive */
 
 .scene:not(.active) .snowflake,
 .scene:not(.active) .cake-box {
-  animation-play-state: paused;
+animation-play-state: paused;
 }
 
 /* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
-  .cake-box {
-    animation: none;
-  }
+.cake-box {
+animation: none;
+}
 
-  .snow {
-    display: none;
-  }
+.snow {
+display: none;
+}
 }
 
 /* =========================
@@ -446,5 +446,57 @@ border-width: 3px;
 @media (orientation: landscape) {
 .game {
 width: min(100%, calc((100dvh - 24px) * 16 / 9));
+}
+}
+
+/* =========================
+VOVA IDLE ANIMATION
+========================= */
+
+.vova {
+animation: vova-idle 2.4s steps(2, end) infinite;
+}
+
+@keyframes vova-idle {
+0%, 100% {
+transform: translateY(0);
+}
+
+50% {
+transform: translateY(-3px);
+}
+}
+
+/* =========================
+ASKE IDLE ANIMATION
+========================= */
+
+.aske {
+animation: aske-idle 4.5s steps(2, end) infinite;
+}
+
+@keyframes aske-idle {
+0%, 60%, 76%, 92%, 100% {
+transform: translateY(0);
+}
+
+68%, 84% {
+transform: translateY(-5px);
+}
+}
+
+/* Pause inactive animations */
+
+.scene:not(.active) .vova,
+.scene:not(.active) .aske {
+animation-play-state: paused;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+.vova,
+.aske {
+animation: none;
 }
 }
