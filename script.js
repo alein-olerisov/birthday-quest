@@ -165,3 +165,35 @@ function animateText(scene) {
 
 // Animate first scene on page load
 animateText(document.getElementById("scene-1"));
+
+// =========================
+// SNOW GENERATOR
+// =========================
+
+const snowContainer = document.querySelector(".snow");
+const snowflakeCount = 45;
+
+if (snowContainer) {
+
+  for (let i = 0; i < snowflakeCount; i++) {
+
+    const flake = document.createElement("span");
+
+    flake.className = "snowflake";
+
+    const size = Math.random() * 3 + 2;
+    const duration = Math.random() * 10 + 8;
+
+    flake.style.left = `${Math.random() * 100}%`;
+
+    flake.style.setProperty("--size", `${size}px`);
+    flake.style.setProperty("--duration", `${duration}s`);
+    flake.style.setProperty("--delay", `${-Math.random() * duration}s`);
+    flake.style.setProperty("--opacity", Math.random() * 0.5 + 0.3);
+    flake.style.setProperty("--drift", `${Math.random() * 50 - 25}px`);
+
+    snowContainer.appendChild(flake);
+
+  }
+
+}
