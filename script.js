@@ -24,18 +24,21 @@ function showScene(sceneNumber) {
 
 // Update sound button
 function updateSoundButton() {
+
   const isMuted = soundtrack.muted;
 
-  soundBtn.textContent = isMuted
-    ? "SOUND OFF"
-    : "SOUND ON";
+  soundBtn.classList.toggle("is-muted", isMuted);
 
-  soundBtn.setAttribute("aria-pressed", String(isMuted));
+  soundBtn.setAttribute(
+    "aria-pressed",
+    String(isMuted)
+  );
 
   soundBtn.setAttribute(
     "aria-label",
     isMuted ? "Unmute sound" : "Mute sound"
   );
+
 }
 
 // START
