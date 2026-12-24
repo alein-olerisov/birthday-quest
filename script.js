@@ -30,8 +30,8 @@ const reducedMotion = window.matchMedia(
 "(prefers-reduced-motion: reduce)"
 ).matches;
 
-const fadeDuration = reducedMotion ? 0 : 220;
-const darkPause = reducedMotion ? 0 : 60;
+const fadeDuration = reducedMotion ? 0 : 400;
+const darkPause = reducedMotion ? 0 : 150;
 
 isTransitioning = true;
 
