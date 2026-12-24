@@ -13,9 +13,13 @@ function showScene(sceneNumber) {
     scene.classList.remove("active");
   });
 
-  document
-    .getElementById(`scene-${sceneNumber}`)
-    .classList.add("active");
+  const nextScene = document.getElementById(
+    `scene-${sceneNumber}`
+  );
+
+  nextScene.classList.add("active");
+
+  animateText(nextScene);
 }
 
 // Update sound button
@@ -75,3 +79,86 @@ soundBtn.addEventListener("click", () => {
 
   updateSoundButton();
 });
+
+// =========================
+// TYPEWRITER ANIMATION
+// =========================
+
+let typingTimers = [];
+
+function animateText(scene) {
+
+  // Cancel previous animations
+  typingTimers.forEach(clearTimeout);
+  typingTimers = [];
+
+  const texts = scene.querySelectorAll(".typewriter");
+  const dots = scene.querySelectorAll(".dialog-dots");
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  const speed = reducedMotion ? 0 : 75;
+
+  let delay = 0;
+
+  dots.forEach(dot => {
+    dot.classList.remove("ready");
+  });
+
+  texts.forEach(element => {
+
+    // Preserve original text
+    if (!element.dataset.originalText) {
+      element.dataset.originalText =
+        element.textContent.trim();
+    }
+
+    const words = element.dataset.originalText.split(/\s+/);
+
+    element.textContent = "";
+
+    words.forEach((word, index) => {
+
+      const span = document.createElement("span");
+
+      span.className = "word";
+      span.textContent = word;
+
+      element.appendChild(span);
+
+      if (index < words.length - 1) {
+        element.appendChild(
+          document.createTextNode(" ")
+        );
+      }
+
+      const timer = setTimeout(() => {
+        span.classList.add("visible");
+      }, delay);
+
+      typingTimers.push(timer);
+
+      delay += speed;
+
+    });
+
+    delay += reducedMotion ? 0 : 150;
+
+  });
+
+  // Show ellipsis when text is complete
+  const finalTimer = setTimeout(() => {
+
+    dots.forEach(dot => {
+      dot.classList.add("ready");
+    });
+
+  }, delay);
+
+  typingTimers.push(finalTimer);
+}
+
+// Animate first scene on page load
+animateText(document.getElementById("scene-1"));
